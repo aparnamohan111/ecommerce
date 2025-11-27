@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product — Responsive</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="assets/css/style.css">
+  </head>
+  <body>
+
+   <div class="top">Sign up and get <strong>20% off</strong> on your first order — <a href="sign-up.html">Sign Up Now</a></div>
+
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="#">SHOP.CO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3 gap-3">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Shop</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Men</a></li>
+                <li><a class="dropdown-item" href="#">Women</a></li>
+                <li><a class="dropdown-item" href="#">Kids</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">On Sale</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Brands</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-3">
+            <div class="nav-search-wrapper position-relative d-none d-lg-block" style="width:320px;">
+              <input id="search-bar" class="form-control search-input" type="search" placeholder="Search for products..." autocomplete="off">
+              <div id="search-results" class="shadow-sm"></div>
+            </div>
+
+            <!-- Cart -->
+  <a href="cart.html" class="text-dark">
+    <i class="fa-solid fa-cart-shopping fa-lg"></i>
+  </a>
+
+  <!-- Profile: icon + username -->
+  <a href="profile.html" id="openProfile" class="text-dark d-flex align-items-center" title="My Profile" style="text-decoration: none;">
+    <i class="fa-regular fa-user fa-lg"></i>
+    <span id="navUserName" class="ms-2 fw-semibold"></span>
+  </a>
+
+</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+     <!-- Profile Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">My Profile</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="profileLoading" class="text-center py-3">Loading...</div>
+
+        <div id="profileContent" style="display:none;">
+          <div class="mb-2"><strong>First name:</strong> <span id="pf_first"></span></div>
+          <div class="mb-2"><strong>Last name:</strong> <span id="pf_last"></span></div>
+          <div class="mb-2"><strong>Email:</strong> <span id="pf_email"></span></div>
+          <div class="mb-2"><strong>Joined:</strong> <span id="pf_created"></span></div>
+
+          <div class="d-grid gap-2 mt-3">
+            <a href="change-password.html" class="btn btn-outline-warning">Change password</a>
+            <a href="logout.php" id="logoutBtn" class="btn btn-danger">Logout</a>
+          </div>
+        </div>
+
+        <div id="profileError" class="text-danger text-center" style="display:none;">You are not logged in.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <div class="breadcrumb"><small class="muted">Home &gt; Shop &gt; Men &gt; T-shirt</small></div>
+
+    <main>
+      <section class="A">
+        <div class="tshirt">
+          <img id="product-main-image" src="https://via.placeholder.com/600x600?text=Product+Image" alt="Product image">
+        </div>
+
+        <div class="product" id="product-card" aria-live="polite">
+          <h1 id="product-title">Gradient Graphic T-shirt</h1>
+
+          <div class="rating" aria-label="rating 4.5 out of 5">
+            <span aria-hidden="true">★ ★ ★ ★ ☆</span>
+            <span class="muted">4.5/5</span>
+          </div>
+
+          <p class="price"><span id="price">$212</span> <del>$<span id="old-price">245</span></del></p>
+
+          <p class="lead">This graphic t-shirt is perfect for any occasion. Crafted from a soft and breathable fabric, it offers superior comfort and style.</p>
+
+          <hr>
+
+          <p><strong>Choose Size</strong></p>
+          <div class="sizes" id="size-list" role="radiogroup" aria-label="Choose size">
+            <button class="size-btn" data-size="Small" role="radio" aria-checked="false">Small</button>
+            <button class="size-btn" data-size="Medium" role="radio" aria-checked="false">Medium</button>
+            <button class="size-btn" data-size="Large" role="radio" aria-checked="false">Large</button>
+            <button class="size-btn" data-size="X-Large" role="radio" aria-checked="false">X-Large</button>
+          </div>
+
+          <hr>
+
+          <div class="product-actions">
+            <div class="quantity-selector" aria-label="Quantity selector">
+              <button class="qty-btn" id="minus" aria-label="Decrease quantity">−</button>
+              <span class="qty-value" id="qty">1</span>
+              <button class="qty-btn" id="plus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button id="addToCart" class="add-to-cart" type="button">Add to cart</button>
+            <span class="message" id="msg">Added ✓</span>
+          </div>
+        </div>
+      </section>
+
+     <!--  Login Required Modal -->
+<div class="modal fade" id="loginAlertModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:18px;">
+
+      <div class="modal-body text-center p-4">
+
+        <!-- Title -->
+        <h4 class="fw-bold mb-2" style="font-family:'Poppins', sans-serif;">
+          Login Required
+        </h4>
+
+        <!-- Message -->
+        <p class="text-muted mb-4" style="font-size:15px;">
+          To add items to your cart, please login to your account.
+        </p>
+
+        <!-- Buttons -->
+        <div class="d-flex justify-content-center gap-3">
+
+          <button class="btn btn-light px-4 py-2" 
+                  data-bs-dismiss="modal"
+                  style="border-radius:10px; border:1px solid #ddd;">
+            Cancel
+          </button>
+
+          <button id="loginRedirectBtn"
+                  class="btn px-4 py-2 text-white"
+                  style="background:#000; border-radius:10px;">
+            Login
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+      <!-- Reviews -->
+      <section class="partD">
+        <h3 class="mb-4">All Reviews</h3>
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+          <div class="col">
+            <div class="card h-100">
+              <div class="p-3"> <i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i></div>
+              <div class="card-body">
+                <h5 class="card-title">Sarah M. <i class="fa-solid fa-circle-check text-success"></i></h5>
+                <p class="card-text">I'm blown away by the quality and style of the clothes I received from Shop.co.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card h-100">
+              <div class="p-3"> <i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i><i class="fa-solid fa-star" style="color:var(--accent)"></i></div>
+              <div class="card-body">
+                <h5 class="card-title">Alex K. <i class="fa-solid fa-circle-check text-success"></i></h5>
+                <p class="card-text">Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+</main>
+      <!-- Newsletter -->
+    <section class="newsletter mx-3">
+      <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+        <div>
+          <h4 class="mb-1">Stay up to date about our latest offers</h4>
+          <p class="mb-0 text-muted">Subscribe to our newsletter for exclusive deals.</p>
+        </div>
+        <form class="d-flex gap-2" onsubmit="return false;">
+          <input type="email" class="form-control" placeholder="Enter your email" required>
+          <button class="btn btn-secondary">Subscribe</button>
+        </form>
+      </div>
+    </section>
+      <!-- Footer -->
+    <footer class="site-footer mt-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <h5>SHOP.CO</h5>
+            <p>We have clothes that suit your style and which you're proud to wear.</p>
+            <div class="d-flex gap-2">
+              <i class="fa-brands fa-twitter"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-github"></i>
+            </div>
+          </div>
+          <div class="col-6 col-md-2 mb-3">
+            <h6>Company</h6>
+            <ul class="list-unstyled small">
+              <li>About</li>
+              <li>Features</li>
+              <li>Works</li>
+              <li>Career</li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-2 mb-3">
+            <h6>Help</h6>
+            <ul class="list-unstyled small">
+              <li>Customer Support</li>
+              <li>Delivery Details</li>
+              <li>Terms & Conditions</li>
+              <li>Privacy Policy</li>
+            </ul>
+          </div>
+          <div class="col-12 col-md-4 text-md-end">
+            <p class="small mb-1">Shop.co © 2000 - 2025, All Rights Reserved</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- scripts -->
+     <script src="assets/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+  </body>
+</html>

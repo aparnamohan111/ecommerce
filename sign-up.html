@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/login.css">
+</head>
+
+<body>
+  <div class="card card-auth d-flex flex-column flex-md-row align-items-stretch">
+    <!-- Left Image Section -->
+    <div class="left-img col-md-6 p-0">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjt6kYNwFy4_gStca5N_ZMrGu0SjfwN9IvGQ&s" alt="Sign up" class="img-fluid w-100">
+    </div>
+    
+    <!-- Right Form Section -->
+    <div class="auth-form col-12 col-md-6">
+      <h4 class="mb-4 text-center">Sign Up</h4>
+      
+      <!-- Alert Placeholder -->
+      <div id="alertPlaceholder"></div>
+      <form id="signupForm" action="registration.php" method="POST">
+
+        <!-- Name Fields -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="first_name" class="form-label small">First name</label>
+            <input id="first_name" name="first_name" type="text" class="form-control" placeholder="First name" required>
+            <div class="form-text text-danger d-none" id="firstNameHelp"></div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label for="last_name" class="form-label small">Last name</label>
+            <input id="last_name" name="last_name" type="text" class="form-control" placeholder="Last name">
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-3">
+          <label for="email" class="form-label small">Email address</label>
+          <input id="email" name="email" type="email" class="form-control" placeholder="Enter your email address" required>
+          <div class="form-text text-danger d-none" id="emailHelp"></div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-3">
+          <label for="password" class="form-label small">Password</label>
+          <div class="input-group">
+            <input id="password" name="password" type="password" class="form-control" placeholder="Enter password" required minlength="6">
+            <button class="btn btn-outline-secondary" type="button" id="togglePass">
+              <span id="showHide">Show</span>
+            </button>
+          </div>
+          <div class="form-text text-danger d-none" id="passwordHelp">Password must be at least 6 characters.</div>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="mb-3">
+          <label for="password_confirm" class="form-label small">Confirm Password</label>
+          <div class="input-group">
+            <input id="password_confirm" name="password_confirm" type="password" class="form-control" placeholder="Confirm password" required minlength="6">
+            <button class="btn btn-outline-secondary" type="button" id="toggleConfirm">
+              <span id="showHideConfirm">Show</span>
+            </button>
+          </div>
+          <div class="form-text" id="confirmHelp"></div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" id="submitBtn" class="btn btn-dark w-100">
+          <span id="btnText">Sign Up</span>
+          <span id="btnSpinner" class="spinner-border spinner-border-sm d-none" role="status"></span>
+        </button>
+
+        <!-- Login Link -->
+        <p class="text-center small mt-3 mb-0">
+          Already have an account? <a href="login.html" class="text-decoration-none">Login</a>
+        </p>
+      </form>
+    </div>
+  </div>
+ 
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="assets/js/sign-up.js"></script>
+  
+</body>
+</html>

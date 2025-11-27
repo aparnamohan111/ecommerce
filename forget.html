@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .auth-card {
+      background: #fff;
+      width: 100%;
+      max-width: 450px;
+      border-radius: 14px;
+      padding: 35px 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-bottom: 25px;
+    }
+
+    .btn-dark {
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="auth-card">
+
+    <h3 class="title">Forgot Password</h3>
+    <p class="subtitle">Enter your registered email to receive a reset link.</p>
+
+    <div id="alertPlaceholder"></div>
+
+    <form id="forgetForm">
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-control form-control-lg" placeholder="Enter your email" required>
+      </div>
+
+      <button id="submitBtn" class="btn btn-dark w-100">
+        <span id="btnText">Send Reset Link</span>
+        <span id="btnSpinner" class="spinner-border spinner-border-sm d-none"></span>
+      </button>
+    </form>
+
+    <p class="text-center mt-3">
+      <a href="login.html" class="text-decoration-none">Back to Login</a>
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/forget.js"></script>
+
+</body>
+</html>
